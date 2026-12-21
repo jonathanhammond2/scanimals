@@ -1,0 +1,84 @@
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mode{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--card);gap:2px}
+.mode button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:700;font-family:"Barlow Semi Condensed",Inter,sans-serif;font-size:17px}
+.mode button[aria-selected=true]{background:var(--mag);color:var(--card)}
+body[data-mode=calc] #grp,body[data-mode=calc] #deckname,body[data-mode=calc] #dks,body[data-mode=calc] main,body[data-mode=calc] #list,body[data-mode=wx] #grp,body[data-mode=wx] #deckname,body[data-mode=wx] #dks,body[data-mode=wx] main,body[data-mode=wx] #list{display:none}
+body:not([data-mode=calc]) #calc{display:none}
+body:not([data-mode=wx]) #wxg{display:none}
+.wx-rep{font:600 17px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;background:#fff;color:#111;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.wx-qs{padding-left:22px;margin:8px 0}.wx-qs li{margin:0 0 16px}.wq{font-weight:700;margin:0 0 8px;overflow-wrap:anywhere}
+.wo{display:grid;gap:6px}.wo button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;touch-action:manipulation}
+.wo button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.wo button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}.wo button.dim{opacity:.55}.wo button:disabled{color:var(--ink)}
+.wy{margin:8px 0 0;font-size:14.5px;line-height:1.45}.wy.ok b,.wy.ok{border-left:3px solid var(--ok);padding-left:10px}.wy.bad{border-left:3px solid var(--bad);padding-left:10px}.wc{color:var(--mute);white-space:nowrap}
+.sc-t.wx-dec td,.sc-t.wx-dec th{text-align:left;vertical-align:top;white-space:normal;padding:5px 7px;font-size:14px;line-height:1.4}.sc-t.wx-dec td:first-child{width:1%}.wx-dec code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;white-space:nowrap}
+.calc{max-width:1000px;margin:auto;padding:10px max(5vw,16px) 50px}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px}
+.ctabs button{flex:none;min-height:42px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.ctabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.calc button{touch-action:manipulation}
+.sc-bar,.sc-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.sc-bar span{margin-right:auto;font-size:15px}
+.sc-bar button,.sc-act button,.sc-nav>button,.sc-dots button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;padding:0 12px}
+.sc-act button.ok{border-color:var(--ok);background:var(--ok);color:var(--card)}
+.sc-act button.on,.sc-act button[aria-pressed=true]{border-color:var(--mag);color:var(--mag)}
+.sc-nav button:disabled{opacity:.4}
+/* the "program window": white with black text like the desktop app, in light or dark mode */
+.scr{background:#fff;color:#111;border:2px solid #111;border-radius:10px;overflow:hidden;touch-action:pan-y;font-family:Inter,system-ui,sans-serif}
+.scr-h{display:flex;justify-content:space-between;gap:8px;background:#1d4fa8;color:#fff;padding:6px 12px;font-size:14px}
+.scr-b{padding:10px 14px 14px;min-height:min(56vh,460px)}
+.scr.mini .scr-b{min-height:0}
+.sc-date{font-size:19px;font-weight:700;margin:4px 0 2px}
+.sc-sub{font-size:14px;color:inherit;opacity:.85;margin:4px 0 8px}
+.sc-blk{border-top:1.5px solid #111;padding:8px 0 6px}
+.sc-blk:first-of-type{border-top-width:0}
+.scr .sc-blk:first-of-type,.sc-date+.sc-sub+.sc-blk{border-top-width:1.5px}
+.sc-blk h4{margin:0 0 4px;font:700 20px/1.2 "Barlow Semi Condensed",Inter,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sc-blk h4 span{font-weight:500;font-size:17px}
+.sc-blk dl,.sc-dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:0;font-size:15px}
+.sc-blk dt,.sc-dl dt{opacity:.75}.sc-blk dd,.sc-dl dd{margin:0;font-weight:600}
+.sc-atis{font-size:14px;margin:6px 0 0;font-family:ui-monospace,Menlo,monospace;line-height:1.4}
+.sc-note{font-size:13px;color:var(--mute);margin:8px 0}.scr .sc-note{color:#444}
+.sc-perf{columns:2 220px;margin:4px 0 10px;padding-left:1.1em;font-size:15px}.sc-perf li{break-inside:avoid;margin:2px 0}
+.sc-tw{overflow-x:auto;margin:6px 0}
+.sc-t{border-collapse:collapse;font-size:14px;min-width:100%}
+.sc-t caption{text-align:left;font-weight:700;padding:4px 0;font-size:15px}
+.sc-t th,.sc-t td{border:1px solid currentColor;padding:4px 6px;text-align:center;white-space:nowrap}
+.sc-t thead th{background:rgba(29,79,168,.1)}
+.sc-t small,.wt small{font-weight:400;opacity:.7}
+.sc-t tr.tot td,.sc-t tr.tot th{font-weight:700}
+.sc-rules{margin-top:10px;font-size:14px}.sc-rules summary{font-weight:700;cursor:pointer;min-height:32px}.sc-rules ul{padding-left:1.1em;margin:4px 0}
+.sc-nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin-top:10px}
+.sc-dots{display:flex;gap:6px;justify-content:center}.sc-dots button{flex:1;padding:0 4px;font-size:14px}
+.sc-dots button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.sc-msg{font-weight:600;color:var(--ink);min-height:1.2em}.sc-msg.bad{color:var(--bad)}
+.pdata{margin:8px 0 12px}.pdata>summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--blue)}
+.ws{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 6px;margin:10px 0}
+.ws h4{margin:0 0 4px;font:700 19px/1.2 "Barlow Semi Condensed",Inter,sans-serif}.ws h4 span{font:500 14px Inter,sans-serif;color:var(--mute);display:block}
+.wt{border-collapse:collapse;width:100%}
+.wt th{font-size:13px;color:var(--mute);font-weight:600;padding:2px;text-align:center}
+.wt tbody th{text-align:left;color:var(--ink);font-size:14px;padding-right:4px}
+.wt td{padding:2px;vertical-align:top;text-align:center}
+.wt input,.wrow input,.cf input{width:100%;min-width:0;min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 16px Inter,system-ui,sans-serif;padding:0 4px;text-align:center}
+.wt input.ok,.wrow input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.wt input.bad,.wrow input.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.cv{display:block;font-size:12px;font-weight:700;color:var(--bad);line-height:1.3}.cv.mute,.mute{color:var(--mute)}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.wrow label{flex:1 1 110px;font-size:13px;font-weight:600;color:var(--mute)}.wrow label span{display:block;margin-top:2px}
+.work{margin:6px 0}.work summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:36px;display:flex;align-items:center}
+.wk{padding-left:1.3em;margin:4px 0;font-size:14px;line-height:1.5}.wk li{margin:4px 0}
+.cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cf fieldset{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px 10px;margin:0;background:var(--card)}
+.cf legend{font-weight:700;padding:0 4px;color:var(--blue)}
+.cf label{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.cf.wi{grid-template-columns:repeat(3,1fr)}.cf.wi label{grid-template-columns:1fr;gap:2px;font-size:13px}
+.ch{font:700 22px "Barlow Semi Condensed",Inter,sans-serif;margin:16px 0 6px}
+.wb td input{text-align:right;padding-right:8px}.wb td.mute{font-size:13px}
+#cout .sc-t{background:var(--card)}
+@media(max-width:600px){
+ .mode button{min-height:36px;padding:0 10px;font-size:16px}
+ .scr-b{padding:8px 10px 12px;min-height:0}.sc-blk dl{font-size:15px}
+ .sc-t{font-size:13px}.sc-t th,.sc-t td{padding:3px 4px}
+ .ws{padding:8px 6px 4px}.wt input{font-size:16px;min-height:38px;padding:0 1px}.wt th{font-size:12px}.wt tbody th{font-size:13px}
+ .cf.wi{grid-template-columns:repeat(3,1fr)}
+}
