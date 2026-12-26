@@ -233,3 +233,9 @@ $("copy").onclick=async()=>{const dk=DECKS[d],pic=dk.cards.some(c=>c[3]);
  try{await navigator.clipboard.writeText(t);$("msg").textContent=`Copied ${dk.cards.length} cards as tab-separated text (Front ⇥ Back ⇥ Tag). `+(pic?"Picture cards copy the drawing as SVG: in Anki tick “Allow HTML in fields”. Quizlet can’t import the pictures.":"Paste into Quizlet Import or a .txt for Anki.")}
  catch(e){$("msg").textContent="Copy was blocked here — open the page in a browser tab and try again."}};
 build(true);
+
+// Keep the deck name from running under the citation badge on narrow screens
+(()=>{const card=document.getElementById("card");if(!card)return;
+const fit=()=>{const s=card.querySelector(":scope>.side"),t=card.querySelector(":scope>.cite");if(!s)return;s.style.maxWidth="";if(!t)return;
+ const sr=s.getBoundingClientRect(),tr=t.getBoundingClientRect();if(sr.width&&tr.width&&sr.right>tr.left-8)s.style.maxWidth=Math.max(60,tr.left-sr.left-10)+"px"};
+new MutationObserver(fit).observe(card,{childList:true});addEventListener("resize",fit);fit()})();

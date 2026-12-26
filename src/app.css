@@ -81,3 +81,5 @@ main{overflow-x:clip}
 .lb img{max-width:100%;max-height:78vh;background:#fff;border-radius:8px;object-fit:contain}
 .lb p{color:#fff;font-size:.85rem;text-align:center;margin:0}
 .lb button{font:inherit;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#000}
+.card>.side{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:350px){div.ctl{grid-template-columns:40px 1fr 1fr 40px;gap:6px}div.ctl>button{font-size:14px;padding:0 3px}}
