@@ -1,3 +1,5 @@
+// explanation markup: **bold**, `code`, \n = new line
+const whyH=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");
 /* ---------- METAR/TAF decode section (UI) ---------- */
 (()=>{
 const KEY="scan_wx_v1"+SFX;let ws={};try{ws=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ws={}}
@@ -14,7 +16,7 @@ function draw(){if(!cur||cur.seed!==ws.seed[ws.kind]||cur.kind!==ws.kind)gen();
  <div class="sc-bar"><span>Practice ${ws.kind.toUpperCase()} <b>#${ws.seed[ws.kind]}</b></span><button data-c="new">New ${ws.kind.toUpperCase()}</button></div>
  <pre class="wx-rep" aria-label="Report to decode">${esc(cur.rep)}</pre>
  <p class="sc-sub">Decode it in your head or on paper first, then answer. Tap an option; the explanation shows after you pick.</p>
- <ol class="wx-qs">${cur.qs.map((q,i)=>{const p=A[i];return `<li><p class="wq">${esc(q.q)}</p><div class="wo">${q.opts.map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${p==null?"":j===q.ans?"ok":j===p?"bad":"dim"}"${p!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${p!=null?`<p class="wy ${p===q.ans?"ok":"bad"}">${p===q.ans?"✓ Correct.":"✕ Not quite."} ${esc(q.why)} <span class="wc">${linkRefs(esc(q.cite))}</span></p>`:""}</li>`}).join("")}</ol>
+ <ol class="wx-qs">${cur.qs.map((q,i)=>{const p=A[i];return `<li><p class="wq">${esc(q.q)}</p><div class="wo">${q.opts.map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${p==null?"":j===q.ans?"ok":j===p?"bad":"dim"}"${p!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${p!=null?`<p class="wy ${p===q.ans?"ok":"bad"}">${p===q.ans?"✓ Correct.":"✕ Not quite."} ${whyH(q.why)} <span class="wc">${linkRefs(esc(q.cite))}</span></p>`:""}</li>`}).join("")}</ol>
  <p class="sc-msg">${done?`${right} of ${done} answered correct${done===n?(right===n?" 🎉":""):` · ${n-done} to go`}.`:""} All-time: ${ws.tot.ok} / ${ws.tot.n}.</p>
  <div class="sc-act"><button data-c="dec" class="${showDec?"on":""}">${showDec?"Hide full decode":"Show full decode"}</button><button data-c="new" class="ok">New ${ws.kind.toUpperCase()} ▶</button></div>
  ${showDec?`<div class="sc-tw"><table class="sc-t wx-dec"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>${cur.dec.map(([t,x])=>`<tr><td><code>${esc(t)}</code></td><td>${esc(x)}</td></tr>`).join("")}</tbody></table></div>

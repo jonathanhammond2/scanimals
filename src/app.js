@@ -12,9 +12,14 @@ const shuffled=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(
 const sym=c=>c[3]&&typeof SYM!=="undefined"?SYM.get(c[3]):"";
 const refOf=(di,c)=>c[4]||DECKS[di].pre+c[0];
 const nameOf=c=>c[5]||c[1];
+// c[8] = optional figure [file in img/, caption, "q" (front and back) or "a" (back only)]
+const figOf=(c,sm)=>c[8]?`<figure class="fig${sm?" sm":""}"><a class="figa" href="img/${c[8][0]}" aria-label="Enlarge figure"><img src="img/${c[8][0]}" alt="${esc(c[8][1])}" loading="lazy"></a><figcaption>${esc(c[8][1])}</figcaption></figure>`:"";
+const figQ=c=>c[8]&&c[8][2]==="q";
+// **text** in an answer line = bold label
+const bold=x=>x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 // answers with "\n": lines starting "• " become a bulleted list, other lines plain paragraphs
-const fmtA=t=>{if(!t.includes("\n"))return `<p class="a">${esc(t)}</p>`;let h="",ul=[];const flush=()=>{if(ul.length)h+=`<ul class="a">${ul.join("")}</ul>`;ul=[]};
- for(const l of t.split("\n")){if(l.startsWith("• ")){const x=esc(l.slice(2)),k=x.indexOf(": ");ul.push(`<li>${k>0&&k<70?`<b>${x.slice(0,k)}</b>${x.slice(k)}`:x}</li>`)}else{flush();h+=`<p class="a">${esc(l)}</p>`}}flush();return h};
+const fmtA=t=>{if(!t.includes("\n"))return `<p class="a">${bold(esc(t))}</p>`;let h="",ul=[];const flush=()=>{if(ul.length)h+=`<ul class="a">${ul.join("")}</ul>`;ul=[]};
+ for(const l of t.split("\n")){if(l.startsWith("• ")){const x=esc(l.slice(2)),k=x.indexOf(": ");ul.push(`<li>${x.includes("**")?bold(x):k>0&&k<70?`<b>${x.slice(0,k)}</b>${x.slice(k)}`:x}</li>`)}else{flush();h+=`<p class="a">${bold(esc(l))}</p>`}}flush();return h};
 const useSets=()=>setOn&&!search;
 let test=null; // multiple-choice test state
 
@@ -67,7 +72,7 @@ function cardHTML(di,ci){
   else{side="Answer";body=`<div class="sym sm" role="img" aria-label="${esc(nameOf(c))}">${g}</div><p class="qs">${esc(nameOf(c))}</p>${fmtA(c[2])}${ref}`}
  }else{
   const showBack=rev?!flip:flip;side=showBack?"Answer":"Question";
-  body=showBack?`<p class="qs">${esc(c[1])}</p>${fmtA(c[2])}${ref}`:`<p class="q">${esc(c[1])}</p>`}
+  body=showBack?`<p class="qs">${esc(c[1])}</p>${figOf(c,figQ(c))}${fmtA(c[2])}${ref}`:`${figQ(c)?figOf(c):""}<p class="q">${esc(c[1])}</p>`}
  return {cls:"card"+(flip?" back":""),html:`<span class="side">${side}${tag}</span><span class="cite">${esc(c[0])}</span>${stamps}${body}<p class="hint">Tap to flip · swipe right = know it · left = don’t know<span class="kb"> · Space flip · ←/→ move · K know · D don’t know</span></p>`}}
 function current(){
  if(test)return null;
@@ -107,7 +112,7 @@ function renderList(){
  const dk=DECKS[d],k=d+"|"+dk.cards.length;if(k===listKey)return;listKey=k;
  $("list").innerHTML=`<h2>All cards in ${esc(dk.label)}</h2>`+dk.cards.map(c=>{const g=sym(c);
   return g?`<details><summary><span>${esc(c[0])}</span><i class="lsym">${g}</i>${esc(c[1])}</summary><div class="la"><p class="a"><b>${esc(nameOf(c))}.</b></p>${fmtA(c[2])}<p class="a ref"><b>Reference:</b> ${linkRefs(esc(refOf(d,c)))}</p></div></details>`
-          :`<details><summary><span>${esc(c[0])}</span>${esc(c[1])}</summary><div class="la">${fmtA(c[2])}<p class="a ref"><b>Reference:</b> ${linkRefs(esc(refOf(d,c)))}</p></div></details>`}).join("")+
+          :`<details><summary><span>${esc(c[0])}</span>${esc(c[1])}</summary><div class="la">${figOf(c,1)}${fmtA(c[2])}<p class="a ref"><b>Reference:</b> ${linkRefs(esc(refOf(d,c)))}</p></div></details>`}).join("")+
  `<p class="foot">${dk.group==="Practice"?"Practice reports are made up (not real observations) and written in the format of AIM 7-1-28 and 7-1-29. Runway condition codes: AIM 4-3-8, 4-3-9 (RCAM). Chart Supplement cards: FAA Chart Supplement A/FD Legend (NC edition, 29 Oct–24 Dec 2026). Always use the current edition. Each card cites its source.":dk.group==="AIM"&&dk.ch!==7?"Source: FAA Aeronautical Information Manual (Basic with Change 3, effective July 9, 2026), as published on faa.gov. Each card cites the AIM paragraph it tests, plus the 14 CFR rule where one applies.":dk.group==="AIM"?"Source: FAA Aeronautical Information Manual, Chapter 7 (Safety of Flight), as published on faa.gov in December 2026. IFR-only procedures (approach minimums, lowest usable flight levels, cold-temperature airport corrections) are omitted.":dk.group==="SCAN CRAM"?"Built from the SCAN CRAM key and the past SCAN general-knowledge questions (2012–2021), checked against 14 CFR, 49 CFR Part 830, the AIM, the Chart Supplement legend and the FAA Aeronautical Chart User’s Guide. Each card names the rule it comes from.":dk.group==="Wx symbols"?"Sources: FAA-H-8083-28 Aviation Weather Handbook, Chapter 25 (Figs. 25-6 and 25-12 to 25-16); NWS Weather Prediction Center surface fronts and station-plot legends; NWS Ocean Prediction Center terminology; WMO code tables 4677 (present weather), 0200 (pressure tendency), 0509/0513/0515 (cloud types). Symbols redrawn for this app.":"Source: 14 CFR Part 91 (eCFR), current as of December 2026. IFR-only, large/turbine-aircraft, fractional-ownership, and foreign-aircraft rules are intentionally omitted."} Always verify against the current source before a checkride.</p>`}
 function build(keepPos){
  test=null;order=pool();
@@ -134,12 +139,12 @@ function renderTest(){const card=$("card"),t=test,dk=DECKS[d];card.className="ca
   card.innerHTML=`<span class="side">Test · ${esc(dk.label)}</span><p class="q">Multiple-choice test</p><p class="a">Each question has four choices. Right answers mark the card “know it”; wrong answers mark it “don’t know”.</p><div class="donebtns">${[10,20].filter(x=>x<n).map(x=>`<button data-t="${x}">${x} questions</button>`).join("")}<button data-t="all" class="ok">All ${n}</button>${m?`<button data-t="missed">My ${m} missed</button>`:""}<button data-t="cancel">Cancel</button></div>`;return}
  const n=t.qs.length;$("prog").style.width=(t.k/n*100)+"%";$("score").textContent=`${t.right} correct`;
  if(t.k>=n){const pct=Math.round(t.right/n*100);$("pos").textContent="Test complete";$("prog").style.width="100%";
-  card.innerHTML=`<span class="side">Results · ${esc(dk.label)}</span><p class="q">${t.right} / ${n} correct (${pct}%)${pct>=90?" 🎉":""}</p>${t.miss.length?`<p class="qs">Review what you missed:</p><ol class="mcmiss">${t.miss.map(ci=>{const c=dk.cards[ci];return `<li><b>${esc(c[3]?nameOf(c):c[1])}</b><br>${esc(valOf(c)).replace(/\n/g,"<br>")} <span class="mute">(${esc(c[0])})</span></li>`}).join("")}</ol>`:""}<div class="donebtns">${t.miss.length?`<button data-t="retest" class="ok">Retest the ${t.miss.length} I missed</button>`:""}<button data-t="new">New test</button><button data-t="cancel">Back to flashcards</button></div>`;return}
+  card.innerHTML=`<span class="side">Results · ${esc(dk.label)}</span><p class="q">${t.right} / ${n} correct (${pct}%)${pct>=90?" 🎉":""}</p>${t.miss.length?`<p class="qs">Review what you missed:</p><ol class="mcmiss">${t.miss.map(ci=>{const c=dk.cards[ci];return `<li><b>${esc(c[3]?nameOf(c):c[1])}</b><br>${esc(valOf(c)).replace(/\*\*/g,"").replace(/\n/g,"<br>")} <span class="mute">(${esc(c[0])})</span></li>`}).join("")}</ol>`:""}<div class="donebtns">${t.miss.length?`<button data-t="retest" class="ok">Retest the ${t.miss.length} I missed</button>`:""}<button data-t="new">New test</button><button data-t="cancel">Back to flashcards</button></div>`;return}
  const ci=t.qs[t.k],c=dk.cards[ci],g=sym(c);$("pos").textContent=`Question ${t.k+1} of ${n}`;
  const L="ABCD";
- card.innerHTML=`<span class="side">Question ${t.k+1} of ${n}</span><span class="cite">${t.pick==null?"?":esc(c[0])}</span>${g?`<div class="sym" role="img" aria-label="Weather chart symbol">${g}</div><p class="q">${esc(c[1])}</p><p class="qs">Which is it?</p>`:`<p class="q">${esc(c[1])}</p>`}
+ card.innerHTML=`<span class="side">Question ${t.k+1} of ${n}</span><span class="cite">${t.pick==null?"?":esc(c[0])}</span>${g?`<div class="sym" role="img" aria-label="Weather chart symbol">${g}</div><p class="q">${esc(c[1])}</p><p class="qs">Which is it?</p>`:`${figQ(c)?figOf(c):""}<p class="q">${esc(c[1])}</p>`}
  <div class="mc" role="group" aria-label="Choices">${t.opts.map((o,k)=>{const cls=t.pick==null?"":o.ok?" right":k===t.pick?" wrong":" dim";return `<button data-opt="${k}" class="${cls}"${t.pick!=null?" disabled":""}><b>${L[k]}</b><span>${esc(o.t).replace(/\n/g,"<br>")}</span></button>`}).join("")}</div>
- ${t.pick==null?"":`<p class="mcfb ${t.opts[t.pick].ok?"ok":"no"}">${t.opts[t.pick].ok?"✓ Correct.":"✕ Not quite."}${t.full?`</p><p class="a mcfull">${esc(valOf(c)).replace(/\n/g,"<br>")}</p><p class="mcfb">`:""} <span>Reference: ${esc(refOf(d,c))}</span></p><div class="donebtns"><button data-t="next" class="ok">${t.k+1<n?"Next question ▶":"See results"}</button></div>`}`}
+ ${t.pick==null?"":`<p class="mcfb ${t.opts[t.pick].ok?"ok":"no"}">${t.opts[t.pick].ok?"✓ Correct.":"✕ Not quite."}${t.full?`</p><p class="a mcfull">${esc(valOf(c)).replace(/\*\*/g,"").replace(/\n/g,"<br>")}</p><p class="mcfb">`:""} <span>Reference: ${esc(refOf(d,c))}</span></p><div class="donebtns"><button data-t="next" class="ok">${t.k+1<n?"Next question ▶":"See results"}</button></div>`}`}
 function testAct(e){const b=e.target.closest("button");if(!b)return;const t=test;
  if(b.dataset.opt!=null&&t.pick==null){t.pick=+b.dataset.opt;const ok=t.opts[t.pick].ok,ci=t.qs[t.k];st.marks[key(d,ci)]=ok?1:0;if(ok)t.right++;else t.miss.push(ci);save();render();
   const nb=$("card").querySelector('[data-t="next"]');if(nb)nb.scrollIntoView({block:"nearest",behavior:RM.matches?"auto":"smooth"});return}
@@ -196,6 +201,13 @@ function fling(v,fromX=0){
 })();
 
 /* ---------- controls ---------- */
+/* ---------- figure lightbox ---------- */
+document.addEventListener("click",e=>{const a=e.target.closest("a.figa");if(!a)return;e.preventDefault();e.stopPropagation();
+ const lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Figure");
+ const im=a.querySelector("img"),cap=a.parentNode.querySelector("figcaption");
+ lb.innerHTML=`<img src="${a.getAttribute("href")}" alt="${esc(im?im.alt:"")}"><p>${cap?esc(cap.textContent):""}</p><button type="button">Close ✕</button>`;
+ const close=()=>{lb.remove();document.removeEventListener("keydown",k,true)},k=ev=>{if(ev.key==="Escape"){ev.stopPropagation();close()}};
+ lb.addEventListener("click",close);document.addEventListener("keydown",k,true);document.body.appendChild(lb);lb.querySelector("button").focus()},true);
 $("card").addEventListener("keydown",e=>{if(test)return;if((e.key===" "||e.key==="Enter")&&e.target===$("card")){e.preventDefault();if(current()){flip=!flip;render()}}});
 document.addEventListener("keydown",e=>{if(/calc|wx/.test(document.body.dataset.mode||"")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
  if(test){if(test.opts&&test.pick==null){const k="1234abcd".indexOf(e.key.toLowerCase())%4;if(k>=0&&"1234abcdABCD".includes(e.key)&&test.opts[k]){e.preventDefault();$("card").querySelector(`[data-opt="${k}"]`).click()}}

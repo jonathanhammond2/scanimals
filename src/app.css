@@ -70,3 +70,14 @@ main{overflow-x:clip}
 /* reference links */
 .ref a.rl,.wc a.rl{color:var(--blue);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ref a.rl::after{content:" ↗";font-size:.8em}
+/* AIM figures on cards */
+.fig{margin:4px auto 8px;align-self:center;text-align:center;max-width:100%}
+.fig a{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px;max-width:100%;cursor:zoom-in}
+.fig img{display:block;max-width:100%;height:auto;max-height:min(34vh,260px);margin:0 auto}
+.fig.sm img{max-height:min(20vh,150px)}
+.fig figcaption{font-size:.72rem;opacity:.7;margin-top:3px;line-height:1.25}
+.la .fig img{max-height:220px}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+.lb img{max-width:100%;max-height:78vh;background:#fff;border-radius:8px;object-fit:contain}
+.lb p{color:#fff;font-size:.85rem;text-align:center;margin:0}
+.lb button{font:inherit;padding:8px 16px;border-radius:10px;border:0;background:#fff;color:#000}

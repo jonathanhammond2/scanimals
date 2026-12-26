@@ -1,5 +1,6 @@
-const C="vfr-cards-v23";
-const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png"];
+const C="vfr-cards-v24";
+const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png",
+ "img/chevrons.jpg","img/demarcation.jpg","img/displaced.jpg","img/emas.jpg","img/enhanced-cl.jpg","img/hold-ils.png","img/hold-rwy.png","img/hold-twy.png","img/nonmovement.png","img/papi.png","img/pvasi.png","img/relocated.jpg","img/rwy-npi-visual.png","img/rwy-precision.png","img/sign-15-33.jpg","img/sign-33.jpg","img/sign-dir.jpg","img/sign-dirarray.png","img/sign-drs.png","img/sign-ils.jpg","img/sign-ilsbdy.jpg","img/sign-noentry.jpg","img/sign-rwybdy.jpg","img/sign-rwyloc.jpg","img/sign-twyloc.jpg","img/tricolor.png","img/twy-edge.png","img/vasi2.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
